@@ -1,0 +1,71 @@
+<h1>Does GPS jamming over the Gulf warn of oil volatility?</h1>
+<p class="lead">Airliners broadcast how well they know their own position. When a jammer switches on, whole stretches of sky lose it at once. Each hexagon shows the share of aircraft affected that day.</p>
+<div class="top">
+<div>
+<div class="row">
+<div class="seg" id="zones" role="group" aria-label="Region">
+<button type="button" data-z="gulf" aria-pressed="true">Gulf</button><button type="button" data-z="hormuz" aria-pressed="false">Hormuz</button><button type="button" data-z="redsea" aria-pressed="false">Red Sea</button><button type="button" data-z="eastmed" aria-pressed="false">East Med</button><button type="button" data-z="baltic" aria-pressed="false">Baltic</button><button type="button" data-z="blacksea" aria-pressed="false">Black Sea</button><button type="button" data-z="texas" aria-pressed="false">Texas</button>
+</div>
+<div class="seg" id="range" role="group" aria-label="Period">
+<button type="button" data-r="all" aria-pressed="false">2022 to 2026</button><button type="button" data-r="y26" aria-pressed="true">2026</button>
+</div>
+</div>
+<canvas id="map" role="img" aria-label="Map of hexagons coloured by the share of aircraft with a degraded GPS position on the selected day"></canvas>
+<div class="scale"><span>0%</span><i></i><span>60%+ of aircraft degraded</span><span>Bare ground: fewer than three aircraft</span></div>
+<div class="bar"><button id="play" type="button">Play</button><input id="day" type="range" min="0" max="1" step="1" value="0" aria-label="Date"></div>
+<div class="read"><b id="date"></b><span>Aircraft jammed <b id="jv"></b></span><span>Brent realised <b id="vv"></b></span><span>OVX <b id="ov"></b></span><span>Ships through Hormuz <b id="tr"></b></span><span id="ev"></span></div>
+<canvas id="strips" role="img" aria-label="Jamming index above, Brent realised volatility over five sessions and OVX below, day by day"></canvas>
+</div>
+<dl class="facts">
+{{facts}}
+</dl>
+</div>
+
+<section class="text">
+<div><h2>The question</h2>
+{{question}}</div>
+<div><h2>The method</h2>
+{{method}}</div>
+</section>
+
+<section>
+<h2>Two wars and a broken truce, day by day</h2>
+<p class="cap">Above, share of Gulf aircraft jammed (outlined when too few aircraft fly to trust the figure). Below, Brent volatility of the session, annualised.</p>
+<div id="ons" role="img" aria-label="{{onsalt}}"></div>
+<p style="margin-top:18px">{{onstext}}</p>
+</section>
+
+<section class="text">
+<div><h2>Who moves first</h2>
+<p class="cap">Correlation between surprises in Gulf jamming and surprises in Brent volatility, by gap in sessions. The grey band holds 95% of chance results.</p>
+<div id="lead" role="img" aria-label="{{leadalt}}"></div></div>
+<div><h2>Reading the gaps</h2>
+{{leadtext}}</div>
+</section>
+
+<section class="text wide">
+<h2>Out-of-sample forecasts of Brent variance</h2>
+<p class="cap" style="max-width:80ch">Cut in forecast error (QLIKE) when one region's jamming joins past volatility and OVX. A minus sign means a worse forecast. In brackets, the one-sided Clark-West p-value.</p>
+<div class="tw"><table class="n"><thead><tr><th>Jamming added</th><th>Next session</th><th>Next 5</th><th>Next 22</th></tr></thead><tbody>
+{{oos}}
+</tbody></table></div>
+<p>{{oostext}}</p>
+</section>
+
+<section class="text wide">
+<h2>The result against rules set in advance</h2>
+<div class="tw"><table class="k"><thead><tr><th>Test</th><th>Required</th><th>Obtained</th><th>Outcome</th></tr></thead><tbody>
+{{crit}}
+</tbody></table></div>
+</section>
+
+<section class="text">
+<div><h2>The verdict</h2>
+<p class="v">{{verdict}}</p>
+{{desk}}</div>
+<div><h2>Limits and sources</h2>
+<ul>
+{{limits}}
+</ul>
+<p>{{sources}}</p></div>
+</section>

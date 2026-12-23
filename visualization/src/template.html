@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS jamming over the Gulf and oil volatility</title>
+<style>
+/*FONTS*/
+:root{--bg:#07090f;--panel:#0c0f18;--ink:#f4f5f7;--dim:#98a0b3;--key:#f2e94e;--jam:#e8742f;--ovx:#4597f0;--line:#2b3145}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0}
+main{max-width:1280px;margin:0 auto;padding:56px 32px 96px}
+h1{font-size:clamp(31px,4.2vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0 0 16px;max-width:22ch;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.015em;font-weight:600;margin:0 0 14px}
+h3{font-size:18px;line-height:1.35;font-weight:600;margin:0 0 4px}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:19px;color:#c9ced9;max-width:62ch;margin-bottom:32px}
+canvas{display:block;width:100%}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:44px;align-items:start}
+.top>*{min-width:0}
+#map{border-radius:8px}
+#strips{margin-top:16px;touch-action:pan-y;cursor:ew-resize}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;margin-bottom:12px}
+button{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;height:40px;padding:0 13px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#play{min-width:78px;height:44px}
+:focus-visible{outline:2px solid var(--ovx);outline-offset:2px}
+.bar{display:flex;gap:16px;align-items:center;margin-top:12px}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--ink);background:none;margin:0}
+.read{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline;margin:14px 0 0}
+.read>b{font-weight:600;font-size:21px;min-width:12ch}
+.read span{color:var(--dim);font-size:15px}.read span b{color:var(--ink);font-weight:600}
+.scale{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:14px;margin-top:10px;flex-wrap:wrap}
+.scale i{flex:0 0 clamp(90px,24vw,150px);height:10px;border-radius:2px;background:linear-gradient(90deg,#1e263c,#481c68 17%,#8a226a 36%,#be3652 53%,#e8612d 70%,#faa21a 86%,#fcfbaa)}
+.facts{margin:0;padding:0}
+.facts div{padding:18px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0;padding-top:0}
+.facts dt{font-size:36px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.facts div:first-child dt{color:var(--key)}
+.facts dd{margin:7px 0 0;color:var(--dim);font-size:15.5px;line-height:1.5}
+section{margin-top:84px}
+.text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 72px}
+.text>*{min-width:0}
+.text.wide{display:block}
+.cap{color:var(--dim);font-size:15px;line-height:1.5;margin:0 0 14px}
+.tw{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{text-align:left;font-weight:500;color:var(--dim);padding:0 18px 10px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:11px 18px 11px 0;border-bottom:1px solid #171b28;vertical-align:top;line-height:1.45}
+td:last-child,th:last-child{padding-right:0}
+.n,.read{font-variant-numeric:tabular-nums}.pv{color:var(--dim)}
+.n td:not(:first-child),.n th:not(:first-child){text-align:right;white-space:nowrap}
+.k td:last-child{white-space:nowrap;font-weight:600}
+.v{font-size:22px;line-height:1.4;max-width:44ch;font-weight:500}
+ul{margin:0;padding-left:18px;max-width:66ch}li{margin-bottom:10px}
+a{color:var(--ovx)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#1a2032;border:1px solid var(--line);border-radius:6px;padding:7px 11px;font-size:14px;line-height:1.4;color:#c9ced9}#tip b{color:var(--ink)}
+#panel{display:none}
+@media(max-width:1080px){.top{grid-template-columns:1fr;gap:36px}.text{grid-template-columns:1fr;gap:52px}}
+@media(max-width:600px){main{padding:30px 16px 64px}section{margin-top:60px}.lead{font-size:17.5px;margin-bottom:22px}.facts dt{font-size:32px}h2{font-size:23px}button{height:40px;padding:0 11px;font-size:14px}
+table.k,.k tbody,.k tr,.k td{display:block}.k thead{display:none}.k tr{padding:14px 0;border-bottom:1px solid var(--line)}.k td{padding:0 0 4px;border:0}.k td:first-child{font-weight:500}.k td:nth-child(2)::before{content:'Required: ';color:var(--dim)}.k td:nth-child(3)::before{content:'Obtained: ';color:var(--dim)}
+.n{font-size:14px}.n td,.n th{padding-right:10px}.pv{display:block;font-size:12.5px}}
+.clip main,.clip #tip{display:none}.clip{overflow:hidden}.clip #panel{display:block;position:fixed;inset:0;width:1080px;height:1080px}
+</style>
+</head>
+<body>
+<main>
+<!--BODY-->
+</main>
+<canvas id="panel"></canvas>
+<div id="tip" hidden></div>
+<script type="application/json" id="data">/*DATA*/null</script>
+<script>
+/*APP*/
+</script>
+</body>
+</html>

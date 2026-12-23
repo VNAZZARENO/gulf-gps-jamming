@@ -1,0 +1,8 @@
+.venv/
+data/raw/
+__pycache__/
+.env
+.pytest_cache/
+db/
+visualization/index.html
+output/brief.md

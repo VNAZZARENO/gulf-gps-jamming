@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+pyarrow
+requests
+yfinance
+h3
+shapely
+statsmodels
+matplotlib
+playwright
+pillow
+pytest
